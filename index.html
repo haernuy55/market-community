@@ -72,6 +72,7 @@ label.fl{display:block;font-size:15px;font-weight:700;margin:16px 0 6px}
 .chip{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--muted);
   font-size:15px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent}
 .chip[aria-pressed="true"],.chip.on{background:var(--accent-bg);border-color:var(--accent);color:var(--accent);font-weight:800}
+.chip-label{font-size:13.5px;font-weight:700;color:var(--muted);margin:14px 0 0}
 .chip.small{min-height:30px;padding:0 10px;font-size:13px;pointer-events:none;font-weight:700}
 .role-cons{background:#F4EDE3;color:#8B5A2B;border-color:var(--accent-line)}
 .role-sell{background:#ECF2EC;color:#2F5D3A;border-color:#CFE0D2}
@@ -225,6 +226,7 @@ label.fl{display:block;font-size:15px;font-weight:700;margin:16px 0 6px}
 
     <div class="card search-card" style="margin-top:18px">
       <input id="mSearch" type="search" placeholder="시장 이름 · 시군구 · 품목 검색" aria-label="오일장 검색" autocomplete="off">
+      <p class="chip-label">권역</p>
       <div class="chips" id="mRegions"></div>
     </div>
     <p class="count-line" id="mkCount"></p>
@@ -240,7 +242,8 @@ label.fl{display:block;font-size:15px;font-weight:700;margin:16px 0 6px}
       <h2>국내 파머스마켓 <span class="num" id="fmCount">8</span>곳</h2>
       <p class="note">농부와 요리사가 직접 서는 국내 직거래 장터 · 확인일 2026-12-17. 일정은 공식 채널에서 다시 확인해 주세요.</p>
     </div>
-    <div class="chips" id="fmRegions" style="margin:0 0 12px"></div>
+    <p class="chip-label" style="margin:0 0 0 2px">권역</p>
+    <div class="chips" id="fmRegions" style="margin:8px 0 12px"></div>
     <div id="fmList" class="stack"></div>
   </section>
 
@@ -255,7 +258,9 @@ label.fl{display:block;font-size:15px;font-weight:700;margin:16px 0 6px}
         <button type="button" class="btn primary sm" data-act="new-review">✏️ 리뷰 쓰기</button>
       </div>
       <input id="rSearch" type="search" placeholder="시장 이름 · 제목 · 품종 검색" aria-label="리뷰 검색" autocomplete="off" style="margin-top:12px">
+      <p class="chip-label">지역</p>
       <div class="chips" id="rRegions"></div>
+      <p class="chip-label">시선</p>
       <div class="chips" id="rRoles"></div>
     </div>
     <p class="count-line" id="rvCount"></p>
@@ -665,12 +670,12 @@ label.fl{display:block;font-size:15px;font-weight:700;margin:16px 0 6px}
       '<div><dt>장소</dt><dd>' + esc(f.place || '-') + '</dd></div>' +
       (f.hours ? '<div><dt>시간</dt><dd>' + esc(f.hours) + '</dd></div>' : '') +
       '</dl>' +
-      '<div class="btn-row">' +
-      (f.link ? '<a class="btn ghost" href="' + esc(safeUrl(f.link)) + '" target="_blank" rel="noopener">' + esc(f.link_label || '공식 링크') + '</a>' : '') +
+      (f.link ? '<a class="btn ghost wide" style="margin-top:14px" href="' + esc(safeUrl(f.link)) + '" target="_blank" rel="noopener">↗ ' + esc(f.link_label || '공식 링크') + '</a>' : '') +
+      '<div class="btn-row" style="margin-top:8px">' +
       '<a class="btn ghost" href="' + esc(kakaoSearch(q)) + '" target="_blank" rel="noopener">카카오맵</a>' +
       '<a class="btn ghost" href="' + esc(naverSearch(q)) + '" target="_blank" rel="noopener">네이버지도</a>' +
       '</div>' +
-      '<button type="button" class="btn primary wide" data-act="write-review" data-market="' + esc(f.name) + '" data-region="' + esc(byName[f.name] ? byName[f.name].region : '') + '">✏️ 이 장터 리뷰 쓰기</button>' +
+      '<button type="button" class="btn primary wide" style="margin-top:8px" data-act="write-review" data-market="' + esc(f.name) + '" data-region="' + esc(byName[f.name] ? byName[f.name].region : '') + '">✏️ 이 장터 리뷰 쓰기</button>' +
       '</article>';
   }
 
