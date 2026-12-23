@@ -101,6 +101,19 @@ where id = (select id from auth.users where email = '관리자_이메일@example
 
 지정 뒤 웹앱을 새로고침하면 하단 탭바에 **⚙️ 관리** 탭이 나타납니다. 일반 사용자는 RLS WITH CHECK 때문에 스스로 `is_admin` 을 바꿀 수 없고, 관리자만 리뷰를 삭제할 수 있습니다.
 
+### 이메일 가입 확인 메일 — 꼭 알아 둘 점 (무료 기본 메일 한도)
+
+지금은 Supabase **기본(built-in) 메일 발송 서비스**를 쓰고 있고, **Confirm email(이메일 확인)이 켜져 있습니다.** 기본 서비스에는 두 가지 제한이 있습니다.
+
+- **Supabase 조직 팀원 이메일로만** 확인 메일이 발송됩니다. (그래서 지금은 Supabase 조직에 등록된 운영자 이메일로는 가입·확인이 되지만, 일반 방문자가 가입하면 `email_address_not_authorized` 오류가 납니다.)
+- 프로젝트 전체 **시간당 2통** 한도.
+
+**누구나 이메일로 가입하게 하려면** 아래 둘 중 하나를 선택합니다.
+
+1. **무료 커스텀 SMTP 연결 (권장)** — Resend(월 3,000통 무료) · Brevo(일 300통 무료) 같은 발송 서비스에서 계정과 SMTP 키를 만든 뒤, Supabase 대시보드 → **Authentication → Emails → SMTP Settings** → Enable custom SMTP 에서 호스트·포트·사용자·비밀번호·보내는 주소를 넣고 저장. 연결하면 모든 주소로 발송되고 한도도 30통/시간으로 올라갑니다. (무료 플랜에서도 가능)
+2. **Confirm email 끄기** — Supabase 대시보드 → **Authentication → Sign In / Providers → Email** 에서 Confirm email OFF. 메일 없이 바로 가입·로그인됩니다. 다만 남의 이메일로도 가입할 수 있어 가입 이메일 소유 확인은 안 됩니다. (공개 닉네임만 쓰는 가벼운 커뮤니티라면 선택지가 됩니다)
+3. Google 로그인을 연결하면 Google 계정 확인을 Google이 해 주므로 이 문제와 무관하게 바로 가입됩니다.
+
 ### 추후 Google 로그인 연결
 
 지금은 「Google 로그인 · 준비 중」 버튼이 안내 문구만 보여 줍니다. 켜려면:
