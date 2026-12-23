@@ -968,7 +968,14 @@ label.fl{display:block;font-size:15px;font-weight:700;margin:16px 0 6px}
   }
 
   async function signOut() {
-    await sb.auth.signOut();
+    try {
+      var res = await sb.auth.signOut();
+      if (res && res.error) throw res.error;
+    } catch (e) {
+      console.warn(e);
+      try { await sb.auth.signOut({ scope: 'local' }); } catch (e2) {}
+      await applySession(null);
+    }
     toast('로그아웃했어요.');
   }
 
