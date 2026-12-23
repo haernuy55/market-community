@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F7F5F0">
+<title>시장여행자 · 오일장과 직거래장터</title>
+<meta name="description" content="전국 오일장 379곳과 파머스마켓 8곳을 찾아보고, 다품종 소량 품종과 현장 직거래가를 나누는 공개 시장 커뮤니티">
+<style>
+:root{
+  --bg:#F7F5F0; --card:#FFFFFF; --ink:#1F1D1A; --muted:#6E685F; --line:#EAE6DE; --accent:#8B5A2B;
+  --accent-bg:#F4EDE3; --accent-line:#E3D3BD; --danger:#9C3D2C; --danger-line:#E7C9C0;
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;
+  font-size:17px;line-height:1.6;letter-spacing:-0.01em;word-break:keep-all;}
+button,input,select,textarea{font-family:inherit}
+button{cursor:pointer}
+[hidden]{display:none !important}
+a{color:var(--accent)}
+
+/* ---- header ---- */
+.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.top-in{max-width:520px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 16px;min-height:62px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.logo{font-size:26px;line-height:1}
+.brand h1{font-size:20px;margin:0;font-weight:800;letter-spacing:-0.02em;line-height:1.2}
+.brand .sub{margin:0;font-size:12.5px;color:var(--muted);line-height:1.3}
+.auth-area{display:flex;align-items:center;gap:6px;flex:none}
+.auth-nick{font-size:14px;font-weight:700;color:var(--accent);max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.btn.sm{min-height:44px;padding:0 12px;font-size:14.5px;border-radius:12px}
+
+/* ---- layout ---- */
+main{max-width:520px;margin:0 auto;padding:14px 16px 112px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:12px}
+.stack{display:flex;flex-direction:column;gap:12px}
+.stack .card{margin-bottom:0}
+.row-between{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.sec-title{font-size:20px;font-weight:800;margin:18px 2px 10px;letter-spacing:-0.02em}
+.card .sec-title{margin:0 0 10px}
+.note{font-size:13.5px;color:var(--muted);line-height:1.55;margin:8px 0 0}
+.count-line{font-size:14.5px;color:var(--muted);margin:10px 2px 8px}
+.hero h2{font-size:25px;margin:0 0 4px;font-weight:800;letter-spacing:-0.02em}
+.num{font-variant-numeric:tabular-nums}
+.empty{text-align:center;color:var(--muted);padding:28px 16px;font-size:15.5px}
+.ext-link{word-break:break-all;font-size:14.5px}
+
+/* ---- buttons / inputs / chips ---- */
+.btn{min-height:48px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);
+  font-size:16px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.btn:active{opacity:.82}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.ghost{background:#fff}
+.btn.danger-ghost{color:var(--danger);border-color:var(--danger-line);background:#fff}
+.btn.wide{width:100%;flex:1}
+.btn-row{display:flex;gap:8px;margin-top:14px}
+.btn-row .btn{flex:1}
+.icon-btn{min-width:44px;min-height:44px;border:0;background:none;border-radius:12px;font-size:22px;color:var(--ink);display:inline-flex;align-items:center;justify-content:center}
+.icon-btn:active{background:var(--chip,#F1EDE6)}
+input[type=search],input[type=text],input[type=email],input[type=password],input[type=date],input[type=number],select,textarea{
+  width:100%;min-height:48px;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);
+  font-size:16px;-webkit-appearance:none;appearance:none}
+textarea{min-height:96px;resize:vertical;line-height:1.55}
+input::placeholder,textarea::placeholder{color:#9A948A}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+label.fl{display:block;font-size:15px;font-weight:700;margin:16px 0 6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--muted);
+  font-size:15px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent}
+.chip[aria-pressed="true"],.chip.on{background:var(--accent-bg);border-color:var(--accent);color:var(--accent);font-weight:800}
+.chip.small{min-height:30px;padding:0 10px;font-size:13px;pointer-events:none;font-weight:700}
+.role-cons{background:#F4EDE3;color:#8B5A2B;border-color:var(--accent-line)}
+.role-sell{background:#ECF2EC;color:#2F5D3A;border-color:#CFE0D2}
+.role-visit{background:#EEF0F4;color:#465063;border-color:#D5DAE3}
+.chip.rolebtn.on{outline:2px solid var(--ink);outline-offset:-2px}
+.err{color:var(--danger);font-size:14.5px;font-weight:600;margin:12px 0 0}
+.ok{color:#2F5D3A;font-size:14.5px;font-weight:600;margin:12px 0 0}
+.link-btn{border:0;background:none;color:var(--accent);font:inherit;font-size:14px;font-weight:700;text-decoration:underline;padding:6px 2px;min-height:44px}
+
+/* ---- calendar ---- */
+.cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.cal-head h3{margin:0;font-size:19px;font-weight:800}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal-wd{text-align:center;font-size:12.5px;color:var(--muted);padding:2px 0;font-weight:700}
+.cal-wd.sun{color:#A5523A}
+.cal-wd.sat{color:#3D6480}
+.cal-cell{min-height:54px;border:1px solid transparent;border-radius:10px;background:#FAF8F3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:2px 0;color:var(--ink);font-size:15px}
+.cal-cell.empty{background:transparent;pointer-events:none}
+.cal-cell .dnum{font-size:15.5px;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums}
+.cal-cell .dcnt{font-size:11px;color:var(--muted);line-height:1.2}
+.cal-cell.today{border-color:var(--accent)}
+.cal-cell.sel{background:var(--accent);border-color:var(--accent);color:#fff}
+.cal-cell.sel .dcnt{color:#F3E3CF}
+.cal-hint{font-size:14px;color:var(--muted);margin:10px 0 0;line-height:1.5}
+
+/* ---- market cards ---- */
+.mk-card{padding:14px 16px}
+.mk-head{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;border:0;background:none;padding:0;color:inherit;text-align:left;min-height:44px;-webkit-tap-highlight-color:transparent}
+.mk-main{display:flex;flex-direction:column;min-width:0;flex:1}
+.mk-name{font-size:18.5px;font-weight:800;line-height:1.35}
+.mk-sub{font-size:14px;color:var(--muted);margin-top:2px;line-height:1.4}
+.mk-next{font-size:13.5px;color:var(--accent);font-weight:700;margin-top:2px}
+.badge{flex:none;min-width:62px;text-align:center;border-radius:12px;background:var(--accent-bg);color:var(--accent);font-weight:800;font-size:17.5px;padding:8px 8px;font-variant-numeric:tabular-nums}
+.tag-rep{font-size:12px;font-weight:800;color:var(--accent);background:var(--accent-bg);border-radius:6px;padding:1px 6px;vertical-align:3px;margin-left:2px}
+.mk-body{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+.kv{margin:0;display:grid;gap:8px}
+.kv>div{display:grid;grid-template-columns:78px 1fr;gap:10px}
+.kv dt{font-size:13.5px;color:var(--muted);font-weight:700;line-height:1.5}
+.kv dd{margin:0;font-size:15px;line-height:1.55;overflow-wrap:anywhere;word-break:keep-all}
+.jibun{color:var(--muted);font-size:13.5px}
+.search-card{margin-top:4px}
+.search-card input[type=search]{margin-bottom:2px}
+
+/* ---- farmers ---- */
+.fm-features{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:4px}
+.fm-features li{font-size:15px;color:var(--ink);padding-left:14px;position:relative}
+.fm-features li::before{content:"";position:absolute;left:2px;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--accent)}
+.fm-seal{display:inline-flex;align-items:center;min-height:30px;padding:0 10px;border-radius:999px;background:var(--accent-bg);color:var(--accent);font-size:13px;font-weight:800}
+.fm-when{font-size:14.5px;color:var(--muted);margin-top:8px;line-height:1.5}
+
+/* ---- reviews ---- */
+.intro p{margin:0;font-size:15.5px;line-height:1.6}
+.rv-top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.rv-market{font-size:16.5px;font-weight:800}
+.rv-region{font-size:13.5px;color:var(--muted);font-weight:600}
+.rv-title{font-size:19.5px;margin:8px 0 2px;font-weight:800;line-height:1.4}
+.rv-meta{font-size:14px;color:var(--muted);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.stars{color:var(--accent);letter-spacing:1px;font-size:15.5px}
+.stars-off{color:#D9D2C6}
+.rv-body{white-space:pre-wrap;margin:10px 0 0;font-size:16.5px;line-height:1.65}
+.vp{background:#FBF7F0;border:1px solid #EFE4D2;border-radius:12px;padding:10px 12px;margin-top:12px}
+.vp-label{font-size:13px;font-weight:800;color:var(--accent);margin-bottom:2px}
+.vp-text{white-space:pre-wrap;font-size:15.5px;font-weight:700;line-height:1.55}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tag{font-size:13.5px;color:var(--muted);background:#F4F1EA;border-radius:8px;padding:3px 9px}
+.rv-foot{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:8px;flex-wrap:wrap}
+.when{font-size:13px;color:var(--muted)}
+.rv-acts{display:flex;gap:8px}
+.stars-input{display:flex;gap:4px}
+.star-btn{width:50px;height:50px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:26px;color:#D9D2C6;display:inline-flex;align-items:center;justify-content:center;line-height:1}
+.star-btn.on{color:var(--accent);border-color:var(--accent);background:var(--accent-bg)}
+
+/* ---- logs ---- */
+.sum-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sum-box{background:#FAF8F3;border:1px solid var(--line);border-radius:12px;padding:12px}
+.sum-label{font-size:13.5px;color:var(--muted);font-weight:700}
+.sum-val{font-size:23px;font-weight:800;line-height:1.3;font-variant-numeric:tabular-nums}
+.lg-spent{font-size:16px;font-weight:800;color:var(--accent);margin-top:6px}
+.row{display:flex;gap:8px;align-items:center}
+.row input{flex:1}
+
+/* ---- admin ---- */
+.ad-item{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ad-main{min-width:0}
+.ad-title{font-size:16px;font-weight:800;line-height:1.4}
+.ad-sub{font-size:13.5px;color:var(--muted)}
+
+/* ---- tabbar ---- */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tabbar-in{display:flex;max-width:520px;width:100%;margin:0 auto}
+.tabbtn{flex:1;min-height:62px;border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12.5px;color:var(--muted);padding:6px 2px;-webkit-tap-highlight-color:transparent}
+.tabbtn .ti{font-size:21px;line-height:1}
+.tabbtn[aria-selected="true"]{color:var(--accent);font-weight:800}
+.tabbtn[aria-selected="true"] .ti{transform:translateY(-1px)}
+
+/* ---- overlay / panel ---- */
+.overlay{position:fixed;inset:0;z-index:50;background:rgba(31,29,26,.45);display:flex;align-items:flex-end;justify-content:center}
+.overlay.center{align-items:center;padding:16px}
+.panel{background:var(--bg);width:100%;max-width:520px;max-height:93vh;overflow:auto;border-radius:20px 20px 0 0;padding:16px 16px calc(24px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch}
+.panel.center{border-radius:20px;padding-bottom:20px;max-height:88vh}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.panel-head h2{margin:0;font-size:21px;font-weight:800}
+.seg{display:flex;gap:8px;margin:8px 0 4px}
+.segbtn{flex:1;min-height:46px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:15.5px;font-weight:700;color:var(--muted)}
+.segbtn.on{background:var(--accent-bg);border-color:var(--accent);color:var(--accent);font-weight:800}
+.divider{display:flex;align-items:center;gap:10px;margin:16px 0 10px;color:var(--muted);font-size:13.5px}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--line)}
+
+/* ---- toast ---- */
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:86px;z-index:60;background:#1F1D1A;color:#fff;padding:12px 18px;border-radius:14px;font-size:15px;font-weight:600;max-width:calc(100vw - 32px);text-align:center;line-height:1.4}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">🏮</span>
+      <div>
+        <h1>시장여행자</h1>
+        <p class="sub">오일장 · 직거래장터 기록</p>
+      </div>
+    </div>
+    <div id="authArea" class="auth-area"></div>
+  </div>
+</header>
+
+<main id="app">
+
+  <!-- ================= 1. 오일장 ================= -->
+  <section id="tab-markets" class="tab" aria-label="오일장">
+    <div class="card hero">
+      <h2>전국 오일장 <span class="num">379</span>곳</h2>
+      <p class="note">소상공인시장진흥공단 「전국전통시장표준데이터」(공공데이터포털 15012894) · 기준일 2026-11-09</p>
+    </div>
+
+    <div class="card">
+      <div class="cal-head">
+        <button type="button" class="icon-btn" data-act="cal-prev" aria-label="이전 달">‹</button>
+        <h3 id="calTitle"></h3>
+        <button type="button" class="icon-btn" data-act="cal-next" aria-label="다음 달">›</button>
+      </div>
+      <div class="cal-grid" id="calGrid" role="grid" aria-label="이번 달 5일장 달력"></div>
+      <p class="cal-hint" id="calHint"></p>
+    </div>
+
+    <div id="repWrap">
+      <h3 class="sec-title">대표 25곳</h3>
+      <div id="repList" class="stack"></div>
+    </div>
+
+    <div class="card search-card" style="margin-top:18px">
+      <input id="mSearch" type="search" placeholder="시장 이름 · 시군구 · 품목 검색" aria-label="오일장 검색" autocomplete="off">
+      <div class="chips" id="mRegions"></div>
+    </div>
+    <p class="count-line" id="mkCount"></p>
+    <div id="mkList" class="stack"></div>
+    <div id="mkMore"></div>
+
+    <p class="note" style="text-align:center;margin-top:20px">시장 정보는 위 공공데이터 원문을 그대로 옮겼어요. 장날·일정은 바뀔 수 있으니 방문 전에 한 번 더 확인해 주세요.</p>
+  </section>
+
+  <!-- ================= 2. 파머스 ================= -->
+  <section id="tab-farmers" class="tab" aria-label="파머스마켓" hidden>
+    <div class="card hero">
+      <h2>국내 파머스마켓 <span class="num" id="fmCount">8</span>곳</h2>
+      <p class="note">농부와 요리사가 직접 서는 국내 직거래 장터 · 확인일 2026-12-17. 일정은 공식 채널에서 다시 확인해 주세요.</p>
+    </div>
+    <div class="chips" id="fmRegions" style="margin:0 0 12px"></div>
+    <div id="fmList" class="stack"></div>
+  </section>
+
+  <!-- ================= 3. 시장 리뷰 ================= -->
+  <section id="tab-reviews" class="tab" aria-label="시장 리뷰" hidden>
+    <div class="card intro">
+      <p>도매 경매가(대량·규격)와 다른, 오일장·직거래장터만의 다품종 소량 품종과 현장 가격을 판매자·소비자·구경꾼 시선으로 나누는 공간이에요.</p>
+    </div>
+    <div class="card">
+      <div class="row-between">
+        <h3 class="sec-title" style="margin:0">시장 리뷰</h3>
+        <button type="button" class="btn primary sm" data-act="new-review">✏️ 리뷰 쓰기</button>
+      </div>
+      <input id="rSearch" type="search" placeholder="시장 이름 · 제목 · 품종 검색" aria-label="리뷰 검색" autocomplete="off" style="margin-top:12px">
+      <div class="chips" id="rRegions"></div>
+      <div class="chips" id="rRoles"></div>
+    </div>
+    <p class="count-line" id="rvCount"></p>
+    <div id="rvList" class="stack"></div>
+  </section>
+
+  <!-- ================= 4. 내 이력 ================= -->
+  <section id="tab-logs" class="tab" aria-label="내 이력" hidden>
+    <div id="logsGate" class="card" hidden>
+      <h2 style="margin:0 0 6px;font-size:23px">📓 내 이력</h2>
+      <p style="margin:6px 0 0">로그인하면 시장에 다녀온 기록을 나만의 서랍에 쌓을 수 있어요.</p>
+      <p class="note">이력은 본인만 볼 수 있어요. 관리자도 남의 이력은 볼 수 없어요.</p>
+      <button type="button" class="btn primary wide" data-act="open-login" style="margin-top:14px">로그인 · 회원가입</button>
+    </div>
+
+    <div id="logsBody" hidden>
+      <div class="card" id="logSummary"></div>
+
+      <div class="card">
+        <h3 class="sec-title" id="logFormTitle">방문 이력 추가</h3>
+        <form id="logForm" novalidate>
+          <label class="fl" for="lgMarket">시장 이름 *</label>
+          <input id="lgMarket" type="text" list="marketOptions" maxlength="80" placeholder="예: 양평물맑은시장" autocomplete="off">
+          <div class="two">
+            <div><label class="fl" for="lgVisited">방문일</label><input id="lgVisited" type="date"></div>
+            <div><label class="fl" for="lgSpent">쓴 돈(원)</label><input id="lgSpent" type="number" inputmode="numeric" min="0" step="100" placeholder="예: 23000"></div>
+          </div>
+          <label class="fl">나의 시선</label>
+          <div class="chips" id="lgRoles"></div>
+          <label class="fl" for="lgVariety">구입 품종 · 직거래 가격</label>
+          <textarea id="lgVariety" maxlength="500" placeholder="예: 토종 붉은 갓 1단 4,000원 / 흑미 2kg 12,000원"></textarea>
+          <label class="fl" for="lgBought">그 외 산 것 · 구입 품목</label>
+          <input id="lgBought" type="text" maxlength="200" placeholder="예: 시금치, 두부, 손칼국수">
+          <label class="fl" for="lgVendor">판매자 메모</label>
+          <input id="lgVendor" type="text" maxlength="200" placeholder="예: 3번째 줄 부부 농가">
+          <label class="fl" for="lgRevisit">다음에 다시 가고 싶은 것</label>
+          <input id="lgRevisit" type="text" maxlength="200" placeholder="예: 오전 10시 전에 가면 갓이 남아 있어요">
+          <p class="err" id="lgErr" hidden></p>
+          <div class="btn-row">
+            <button type="button" class="btn ghost" id="lgCancel" data-act="cancel-log" hidden>취소</button>
+            <button type="submit" class="btn primary wide" id="lgSubmit">기록 저장</button>
+          </div>
+        </form>
+      </div>
+
+      <h3 class="sec-title">나의 방문 기록</h3>
+      <div id="logList" class="stack"></div>
+
+      <div class="card" style="margin-top:16px">
+        <h3 class="sec-title">닉네임 변경</h3>
+        <div class="row">
+          <input id="nickInput" type="text" maxlength="24" placeholder="새 닉네임 (1~24자)" aria-label="새 닉네임" autocomplete="off">
+          <button type="button" class="btn ghost" data-act="save-nick">변경</button>
+        </div>
+        <p class="note">리뷰에 표시되는 이름이에요. 이메일 주소는 누구에게도 보이지 않아요.</p>
+      </div>
+
+      <button type="button" class="btn ghost wide" data-act="signout" style="margin-top:4px">로그아웃</button>
+    </div>
+  </section>
+
+  <!-- ================= 5. 관리 ================= -->
+  <section id="tab-admin" class="tab" aria-label="관리" hidden>
+    <div class="card">
+      <h2 style="margin:0 0 4px;font-size:23px">⚙️ 관리</h2>
+      <p class="note" style="margin-top:4px">관리자만 보이는 탭이에요. 신고·스팸 리뷰를 지울 수 있어요.</p>
+    </div>
+    <p class="count-line" id="adminCount"></p>
+    <div id="adminList" class="stack"></div>
+  </section>
+
+</main>
+
+<nav class="tabbar" aria-label="탭">
+  <div class="tabbar-in" id="tabbar">
+    <button type="button" class="tabbtn" data-act="tab" data-tab="markets" aria-selected="true"><span class="ti">🏮</span>오일장</button>
+    <button type="button" class="tabbtn" data-act="tab" data-tab="farmers" aria-selected="false"><span class="ti">🌾</span>파머스</button>
+    <button type="button" class="tabbtn" data-act="tab" data-tab="reviews" aria-selected="false"><span class="ti">💬</span>시장 리뷰</button>
+    <button type="button" class="tabbtn" data-act="tab" data-tab="logs" aria-selected="false"><span class="ti">📓</span>내 이력</button>
+    <button type="button" class="tabbtn" data-act="tab" data-tab="admin" id="tabBtnAdmin" aria-selected="false" hidden><span class="ti">⚙️</span>관리</button>
+  </div>
+</nav>
+
+<!-- 로그인 모달 -->
+<div id="loginModal" class="overlay center" hidden>
+  <div class="panel center" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <div class="panel-head">
+      <h2 id="loginTitle">로그인</h2>
+      <button type="button" class="icon-btn" data-act="close-login" aria-label="닫기">✕</button>
+    </div>
+    <div class="seg">
+      <button type="button" class="segbtn on" data-act="login-mode" data-mode="signin" aria-selected="true">로그인</button>
+      <button type="button" class="segbtn" data-act="login-mode" data-mode="signup" aria-selected="false">회원가입</button>
+    </div>
+    <form id="loginForm" novalidate>
+      <label class="fl" for="lgEmail">이메일</label>
+      <input id="lgEmail" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com">
+      <label class="fl" for="lgPw">비밀번호</label>
+      <input id="lgPw" type="password" autocomplete="current-password" placeholder="6자 이상">
+      <p class="err" id="loginErr" hidden></p>
+      <p class="ok" id="loginMsg" hidden></p>
+      <button type="submit" class="btn primary wide" id="loginSubmit" style="margin-top:16px">이메일로 로그인</button>
+    </form>
+    <div class="divider"><span>또는</span></div>
+    <button type="button" class="btn ghost wide" data-act="google-login">Google 로그인 · 준비 중</button>
+    <p class="note" id="googleNote" hidden></p>
+    <p class="note">시장 리뷰는 누구나 읽을 수 있어요. 글쓰기와 내 이력만 로그인이 필요해요.</p>
+  </div>
+</div>
+
+<!-- 리뷰 작성/수정 시트 -->
+<div id="reviewModal" class="overlay" hidden>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="rvFormTitle">
+    <div class="panel-head">
+      <h2 id="rvFormTitle">시장 리뷰 쓰기</h2>
+      <button type="button" class="icon-btn" data-act="close-review" aria-label="닫기">✕</button>
+    </div>
+    <form id="reviewForm" novalidate>
+      <label class="fl" for="rvMarket">시장 · 장터 이름 *</label>
+      <input id="rvMarket" type="text" list="marketOptions" maxlength="80" placeholder="예: 양평물맑은시장" autocomplete="off">
+      <div class="two">
+        <div>
+          <label class="fl" for="rvRegion">지역(권역)</label>
+          <select id="rvRegion">
+            <option value="">선택 안 함</option>
+            <option value="수도권">수도권</option>
+            <option value="강원">강원</option>
+            <option value="충청">충청</option>
+            <option value="전라">전라</option>
+            <option value="경상">경상</option>
+            <option value="제주">제주</option>
+          </select>
+        </div>
+        <div><label class="fl" for="rvVisited">방문일</label><input id="rvVisited" type="date"></div>
+      </div>
+      <label class="fl">나의 시선 *</label>
+      <div class="chips" id="rvRoles"></div>
+      <label class="fl">별점 *</label>
+      <div class="stars-input" id="rvStars" role="radiogroup" aria-label="별점"></div>
+      <label class="fl" for="rvTitle">제목 *</label>
+      <input id="rvTitle" type="text" maxlength="120" placeholder="예: 5일장 갓 값과 토종 품종이 알차요">
+      <label class="fl" for="rvBody">내용 *</label>
+      <textarea id="rvBody" maxlength="5000" placeholder="본 품종, 현장 분위기, 가격, 다시 간다면 알게 된 점을 자유롭게 적어 주세요."></textarea>
+      <label class="fl" for="rvVariety">희귀 품종 · 현장 직거래가</label>
+      <textarea id="rvVariety" maxlength="500" placeholder="예: 토종 붉은 갓 1단 4,000원 · 흑미 2kg 12,000원"></textarea>
+      <label class="fl" for="rvTags">태그</label>
+      <input id="rvTags" type="text" maxlength="300" placeholder="쉼표로 구분 · 예: 토종, 직거래, 5일장">
+      <p class="err" id="rvErr" hidden></p>
+      <div class="btn-row">
+        <button type="button" class="btn ghost" data-act="close-review">취소</button>
+        <button type="submit" class="btn primary wide" id="rvSubmit">리뷰 올리기</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<datalist id="marketOptions"></datalist>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  /* ===== 공개 정보만: 프로젝트 URL + publishable(anon) 키 ===== */
+  var SB_URL = 'https://hiwbmkxkikzvonoazziv.supabase.co';
+  var SB_KEY = 'sb_publishable_kVogeRxyF8OHfh0ntFh0dA_zMTz39vp';
+
+  var MARKETS_DATA = /*__MARKETS__*/null;
+  var FARMERS_DATA = /*__FARMERS__*/null;
+  var MK = MARKETS_DATA.markets;
+  var FM = FARMERS_DATA.markets;
+
+  var REGIONS = ['수도권', '강원', '충청', '전라', '경상', '제주'];
+  var ROLES = ['소비자', '판매자', '구경·답사'];
+  var ROLE_CLASS = { '소비자': 'cons', '판매자': 'sell', '구경·답사': 'visit' };
+  var WEEK = ['일', '월', '화', '수', '목', '금', '토'];
+  var NATION_COUNT = { 0: 70, 1: 67, 2: 73, 3: 82, 4: 85 };
+  var NATION_EXTRA = { 0: 0, 1: 0, 2: 1, 3: 0, 4: 2 };
+
+  var byName = {};
+  MK.forEach(function (m) { byName[m.name] = { name: m.name, region: m.region }; });
+  FM.forEach(function (f) {
+    var rg = f.region === '충청·강원' ? '충청' : (REGIONS.indexOf(f.region) >= 0 ? f.region : '기타');
+    byName[f.name] = { name: f.name, region: rg };
+  });
+
+  var sb = window.supabase.createClient(SB_URL, SB_KEY, {
+    auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+  });
+
+  var st = {
+    tab: 'markets',
+    session: null,
+    profile: null,
+    reviews: [],
+    reviewsLoaded: false,
+    logs: [],
+    calMonth: (function () { var t = new Date(); return new Date(t.getFullYear(), t.getMonth(), 1); })(),
+    calDay: null,
+    mSearch: '', mRegion: '전체', mkLimit: 60,
+    fmRegion: '전체',
+    rSearch: '', rRegion: '전체', rRole: '전체',
+    editReview: null, editLog: null,
+    rvRole: '구경·답사', rvRating: 5,
+    lgRole: '구경·답사',
+    loginMode: 'signin',
+    afterLogin: null
+  };
+
+  /* ---------- helpers ---------- */
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function safeUrl(u) {
+    u = String(u || '').trim();
+    return /^https?:\/\//i.test(u) ? u : '#';
+  }
+  function ymd(d) {
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function parseYmd(s) {
+    var p = String(s || '').split('-').map(Number);
+    if (p.length !== 3 || !p[0]) return null;
+    return new Date(p[0], p[1] - 1, p[2]);
+  }
+  function today0() { var n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); }
+  function fmtMD(d) { return (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + WEEK[d.getDay()] + ')'; }
+  function fmtWon(n) { return Number(n || 0).toLocaleString('ko-KR') + '원'; }
+  function fmtWhen(iso) {
+    if (!iso) return '';
+    var d = new Date(iso); if (isNaN(d.getTime())) return '';
+    return d.getFullYear() + '.' + String(d.getMonth() + 1).padStart(2, '0') + '.' + String(d.getDate()).padStart(2, '0');
+  }
+  function roleClass(r) { return ROLE_CLASS[r] || 'visit'; }
+
+  function toast(msg) {
+    var t = $('#toast');
+    t.textContent = msg;
+    t.hidden = false;
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { t.hidden = true; }, 2600);
+  }
+
+  /* ---------- market helpers ---------- */
+  function nextOpen(keys) {
+    var t = today0();
+    for (var i = 0; i < 45; i++) {
+      var d = new Date(t.getFullYear(), t.getMonth(), t.getDate() + i);
+      if (keys.indexOf(d.getDate() % 5) >= 0) return { date: d, diff: i };
+    }
+    return null;
+  }
+  function kakaoUrl(m) {
+    if (m.lat && m.lng) return 'https://map.kakao.com/link/map/' + encodeURIComponent(m.name) + ',' + m.lat + ',' + m.lng;
+    return 'https://map.kakao.com/link/search/' + encodeURIComponent(m.name + ' ' + (m.city || ''));
+  }
+  function naverUrl(m) {
+    return 'https://map.naver.com/p/search/' + encodeURIComponent(m.name + ' ' + (m.city || ''));
+  }
+  function kakaoSearch(q) { return 'https://map.kakao.com/link/search/' + encodeURIComponent(q); }
+  function naverSearch(q) { return 'https://map.naver.com/p/search/' + encodeURIComponent(q); }
+
+  function nextTxt(keys) {
+    var n = nextOpen(keys);
+    if (!n) return '';
+    if (n.diff === 0) return '오늘이 장날이에요';
+    return '다음 장 ' + fmtMD(n.date) + (n.diff <= 20 ? ' · ' + n.diff + '일 후' : '');
+  }
+
+  function detailHtml(m) {
+    var kk = esc(kakaoUrl(m)), nv = esc(naverUrl(m));
+    return '<dl class="kv">' +
+      '<div><dt>주소</dt><dd>' + esc(m.addr) + (m.jibun && m.jibun !== m.addr ? '<br><span class="jibun">지번 ' + esc(m.jibun) + '</span>' : '') + '</dd></div>' +
+      '<div><dt>유형</dt><dd>' + esc(m.type) + ' · ' + esc(m.cycle) + '</dd></div>' +
+      '<div><dt>점포</dt><dd>' + m.stores + '곳' + (m.opened ? ' · ' + esc(m.opened) + '년 개설' : '') + '</dd></div>' +
+      '<div><dt>취급품목</dt><dd>' + (m.items.length ? m.items.map(esc).join(' · ') : '-') + '</dd></div>' +
+      '<div><dt>주차·화장실</dt><dd>주차장 ' + esc(m.parking || '-') + ' · 화장실 ' + esc(m.restroom || '-') + '</dd></div>' +
+      (m.home ? '<div><dt>홈</dt><dd><a class="ext-link" href="' + esc(safeUrl(m.home)) + '" target="_blank" rel="noopener">' + esc(String(m.home).replace(/^https?:\/\//, '')) + '</a></dd></div>' : '') +
+      '</dl>' +
+      '<div class="btn-row">' +
+      '<a class="btn ghost" href="' + kk + '" target="_blank" rel="noopener">카카오맵</a>' +
+      '<a class="btn ghost" href="' + nv + '" target="_blank" rel="noopener">네이버지도</a>' +
+      '</div>' +
+      '<button type="button" class="btn primary wide" data-act="write-review" data-market="' + esc(m.name) + '" data-region="' + esc(m.region) + '">✏️ 이 시장 리뷰 쓰기</button>';
+  }
+
+  function marketCard(m, prefix) {
+    var nt = nextTxt(m.keys);
+    var domId = 'mb-' + prefix + m.id;
+    return '<article class="card mk-card">' +
+      '<button type="button" class="mk-head" data-act="toggle" aria-expanded="false" aria-controls="' + domId + '">' +
+      '<span class="mk-main">' +
+      '<span class="mk-name">' + esc(m.name) + (m.rep ? '<span class="tag-rep">대표</span>' : '') + '</span>' +
+      '<span class="mk-sub">' + esc(m.city) + ' · ' + esc(m.cycle) + ' · 점포 ' + m.stores + '곳</span>' +
+      (nt ? '<span class="mk-next">' + nt + '</span>' : '') +
+      '</span>' +
+      '<span class="badge" aria-label="장날 ' + esc(m.badge) + '일">' + esc(m.badge) + '</span>' +
+      '</button>' +
+      '<div class="mk-body" id="' + domId + '" hidden>' + detailHtml(m) + '</div>' +
+      '</article>';
+  }
+
+  function renderCalendar() {
+    var base = st.calMonth, y = base.getFullYear(), mo = base.getMonth();
+    $('#calTitle').textContent = y + '년 ' + (mo + 1) + '월';
+    var first = new Date(y, mo, 1).getDay();
+    var days = new Date(y, mo + 1, 0).getDate();
+    var tIso = ymd(today0());
+    var html = '';
+    WEEK.forEach(function (w, i) {
+      html += '<div class="cal-wd' + (i === 0 ? ' sun' : (i === 6 ? ' sat' : '')) + '">' + w + '</div>';
+    });
+    for (var i = 0; i < first; i++) html += '<div class="cal-cell empty" aria-hidden="true"></div>';
+    for (var d = 1; d <= days; d++) {
+      var dt = new Date(y, mo, d), k = d % 5;
+      var cnt = NATION_COUNT[k] + (NATION_EXTRA[k] || 0);
+      var iso = ymd(dt);
+      var cls = 'cal-cell' + (iso === tIso ? ' today' : '') + (st.calDay === iso ? ' sel' : '');
+      html += '<button type="button" class="' + cls + '" data-act="cal-day" data-date="' + iso + '" aria-pressed="' + (st.calDay === iso) + '" aria-label="' + fmtMD(dt) + ' 오일장 ' + cnt + '곳">' +
+        '<span class="dnum">' + d + '</span><span class="dcnt">' + cnt + '곳</span></button>';
+    }
+    $('#calGrid').innerHTML = html;
+    var hint;
+    if (st.calDay) {
+      var dd = parseYmd(st.calDay);
+      var kk = dd.getDate() % 5;
+      var total = NATION_COUNT[kk] + (NATION_EXTRA[kk] || 0);
+      hint = fmtMD(dd) + ' · 이 날 서는 전국 오일장 <b>' + total + '곳</b>만 골라 보는 중 ' +
+        '<button type="button" class="link-btn" data-act="cal-clear">달력 선택 해제</button>';
+    } else {
+      hint = '날짜를 누르면 그날 서는 장만 골라 볼 수 있어요. 칸의 숫자는 그날 서는 전국 오일장 수예요.';
+    }
+    $('#calHint').innerHTML = hint;
+  }
+
+  function filteredMarkets() {
+    var q = st.mSearch.trim().toLowerCase();
+    var dayKey = st.calDay ? (parseYmd(st.calDay).getDate() % 5) : null;
+    return MK.filter(function (m) {
+      if (st.mRegion !== '전체' && m.region !== st.mRegion) return false;
+      if (dayKey !== null && m.keys.indexOf(dayKey) < 0) return false;
+      if (q) {
+        var hay = (m.name + ' ' + m.city + ' ' + m.region + ' ' + m.badge + ' ' + m.items.join(' ')).toLowerCase();
+        if (hay.indexOf(q) < 0) return false;
+      }
+      return true;
+    });
+  }
+
+  function renderMarketList() {
+    var isFiltered = !!(st.mSearch.trim() || st.mRegion !== '전체' || st.calDay);
+    $('#repWrap').hidden = isFiltered;
+    var list = filteredMarkets();
+    var total = MK.length;
+    $('#mkCount').textContent = isFiltered
+      ? '조건에 맞는 오일장 ' + list.length + '곳 (전체 ' + total + '곳)'
+      : '전체 오일장 ' + total + '곳 · 대표 25곳은 위에 있어요';
+    var show = list.slice(0, st.mkLimit);
+    $('#mkList').innerHTML = show.length ? show.map(function (m) { return marketCard(m, 'l'); }).join('')
+      : '<div class="card empty">조건에 맞는 시장이 없어요. 검색어나 권역을 바꿔 보세요.</div>';
+    var rest = list.length - show.length;
+    $('#mkMore').innerHTML = rest > 0
+      ? '<button type="button" class="btn ghost wide" data-act="more-mk" style="margin-top:12px">더 보기 (남은 ' + rest + '곳)</button>'
+      : '';
+  }
+
+  function renderRep() {
+    var reps = MK.filter(function (m) { return m.rep; }).sort(function (a, b) { return (a.rep_rank || 99) - (b.rep_rank || 99); });
+    $('#repList').innerHTML = reps.map(function (m) { return marketCard(m, 'r'); }).join('');
+  }
+
+  function renderRegionChips(el, regions, current, act, extra) {
+    $(el).innerHTML = regions.map(function (r) {
+      return '<button type="button" class="chip" data-act="' + act + '" data-v="' + esc(r) + '" aria-pressed="' + (current === r) + '">' + esc(r) + '</button>';
+    }).join('') + (extra || '');
+  }
+
+  /* ---------- farmers ---------- */
+  function farmNext(f) {
+    if (f.badge_kind === 'weekly' && f.weekdays && f.weekdays.length) {
+      var t = today0();
+      for (var i = 0; i < 8; i++) {
+        var d = new Date(t.getFullYear(), t.getMonth(), t.getDate() + i);
+        if (f.weekdays.indexOf(d.getDay()) >= 0) return i === 0 ? '오늘이 장날이에요' : '다음 장 ' + fmtMD(d) + ' · ' + i + '일 후';
+      }
+    }
+    if (f.window_text) return f.window_text;
+    return '';
+  }
+
+  function farmerCard(f, idx) {
+    var q = f.place && f.place.indexOf('회차') < 0 ? f.place : (f.name + ' ' + (f.area || ''));
+    var when = farmNext(f);
+    return '<article class="card fm-card">' +
+      '<div class="rv-top"><span class="chip small">' + esc(f.region) + '</span>' +
+      (f.badge ? '<span class="fm-seal">' + esc(f.badge) + '</span>' : '') + '</div>' +
+      '<h3 class="rv-title" style="margin-top:8px">' + esc(f.name) + '</h3>' +
+      '<div class="mk-sub">' + esc(f.area || '') + (f.hours ? ' · ' + esc(f.hours) : '') + '</div>' +
+      (when ? '<div class="mk-next">' + esc(when) + '</div>' : '') +
+      (f.features && f.features.length ? '<ul class="fm-features">' + f.features.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') +
+      (f.note ? '<p class="fm-when">' + esc(f.note) + '</p>' : '') +
+      '<dl class="kv" style="margin-top:12px">' +
+      '<div><dt>장소</dt><dd>' + esc(f.place || '-') + '</dd></div>' +
+      (f.hours ? '<div><dt>시간</dt><dd>' + esc(f.hours) + '</dd></div>' : '') +
+      '</dl>' +
+      '<div class="btn-row">' +
+      (f.link ? '<a class="btn ghost" href="' + esc(safeUrl(f.link)) + '" target="_blank" rel="noopener">' + esc(f.link_label || '공식 링크') + '</a>' : '') +
+      '<a class="btn ghost" href="' + esc(kakaoSearch(q)) + '" target="_blank" rel="noopener">카카오맵</a>' +
+      '<a class="btn ghost" href="' + esc(naverSearch(q)) + '" target="_blank" rel="noopener">네이버지도</a>' +
+      '</div>' +
+      '<button type="button" class="btn primary wide" data-act="write-review" data-market="' + esc(f.name) + '" data-region="' + esc(byName[f.name] ? byName[f.name].region : '') + '">✏️ 이 장터 리뷰 쓰기</button>' +
+      '</article>';
+  }
+
+  function renderFarmers() {
+    var list = FM.filter(function (f) { return st.fmRegion === '전체' || (f.region || '').indexOf(st.fmRegion) >= 0; });
+    $('#fmList').innerHTML = list.length ? list.map(farmerCard).join('') : '<div class="card empty">조건에 맞는 장터가 없어요.</div>';
+    $('#fmCount').textContent = String(FM.length);
+  }
+
+  /* ---------- reviews ---------- */
+  function filteredReviews() {
+    var q = st.rSearch.trim().toLowerCase();
+    return st.reviews.filter(function (r) {
+      if (st.rRegion !== '전체') {
+        var rg = REGIONS.indexOf(r.region) >= 0 ? r.region : '기타';
+        if (rg !== st.rRegion) return false;
+      }
+      if (st.rRole !== '전체' && r.role_tag !== st.rRole) return false;
+      if (q) {
+        var hay = (r.market_name + ' ' + r.title + ' ' + r.body + ' ' + (r.variety_price_note || '') + ' ' + (r.tags || '')).toLowerCase();
+        if (hay.indexOf(q) < 0) return false;
+      }
+      return true;
+    });
+  }
+
+  function reviewCard(r) {
+    var own = !!(st.session && r.user_id === st.session.user.id);
+    var rc = roleClass(r.role_tag);
+    var tags = String(r.tags || '').split(/[,#\n]/).map(function (s) { return s.trim(); }).filter(Boolean);
+    var rating = Math.max(1, Math.min(5, Number(r.rating) || 1));
+    var vp = (r.variety_price_note || '').trim();
+    var edited = r.updated_at && r.created_at && r.updated_at !== r.created_at;
+    return '<article class="card rv" data-rid="' + esc(r.id) + '">' +
+      '<div class="rv-top">' +
+      '<span class="chip small role-' + rc + '">' + esc(r.role_tag || '구경·답사') + '</span>' +
+      '<span class="rv-market">' + esc(r.market_name) + '</span>' +
+      (r.region ? '<span class="rv-region">' + esc(r.region) + '</span>' : '') +
+      '</div>' +
+      '<h3 class="rv-title">' + esc(r.title) + '</h3>' +
+      '<div class="rv-meta">' +
+      '<span class="stars" aria-label="별점 ' + rating + '점">' + '★'.repeat(rating) + '<span class="stars-off">' + '★'.repeat(5 - rating) + '</span></span>' +
+      '<span>· ' + esc(r.author_nickname) + '</span>' +
+      (r.visited_on ? '<span>· 방문 ' + esc(r.visited_on) + '</span>' : '') +
+      '</div>' +
+      '<p class="rv-body">' + esc(r.body) + '</p>' +
+      (vp ? '<div class="vp"><div class="vp-label">희귀 품종 · 현장 직거래가</div><div class="vp-text">' + esc(vp) + '</div></div>' : '') +
+      (tags.length ? '<div class="tags">' + tags.map(function (t) { return '<span class="tag">#' + esc(t) + '</span>'; }).join('') + '</div>' : '') +
+      '<div class="rv-foot"><span class="when">' + fmtWhen(r.created_at) + (edited ? ' · 수정됨' : '') + '</span>' +
+      (own ? '<span class="rv-acts">' +
+        '<button type="button" class="btn ghost sm" data-act="edit-review" data-id="' + esc(r.id) + '">수정</button>' +
+        '<button type="button" class="btn danger-ghost sm" data-act="del-review" data-id="' + esc(r.id) + '">삭제</button></span>' : '') +
+      '</div></article>';
+  }
+
+  function renderReviews() {
+    if (!st.reviewsLoaded) {
+      $('#rvList').innerHTML = '<div class="card empty">리뷰를 불러오는 중…</div>';
+      $('#rvCount').textContent = '';
+      return;
+    }
+    var list = filteredReviews();
+    $('#rvCount').textContent = list.length ? list.length + '개의 리뷰' : '';
+    $('#rvList').innerHTML = list.length ? list.map(reviewCard).join('')
+      : '<div class="card empty">' + (st.reviews.length ? '조건에 맞는 리뷰가 없어요.' : '아직 등록된 리뷰가 없어요. 첫 리뷰를 남겨 보세요.') + '</div>';
+  }
+
+  async function loadReviews() {
+    try {
+      var res = await sb.from('market_reviews').select('*').order('created_at', { ascending: false }).limit(500);
+      if (res.error) throw res.error;
+      st.reviews = res.data || [];
+    } catch (e) {
+      console.warn(e);
+      toast('리뷰를 불러오지 못했어요: ' + (e.message || e));
+      st.reviews = st.reviews || [];
+    }
+    st.reviewsLoaded = true;
+    renderReviews();
+    renderAdmin();
+  }
+
+  /* ---------- logs ---------- */
+  function renderLogRoles() {
+    $('#lgRoles').innerHTML = ROLES.map(function (r) {
+      return '<button type="button" class="chip rolebtn role-' + roleClass(r) + (st.lgRole === r ? ' on' : '') + '" data-act="lg-role" data-v="' + esc(r) + '" aria-pressed="' + (st.lgRole === r) + '">' + (st.lgRole === r ? '✓ ' : '') + esc(r) + '</button>';
+    }).join('');
+  }
+  function renderRvRoles() {
+    $('#rvRoles').innerHTML = ROLES.map(function (r) {
+      return '<button type="button" class="chip rolebtn role-' + roleClass(r) + (st.rvRole === r ? ' on' : '') + '" data-act="rv-role" data-v="' + esc(r) + '" aria-pressed="' + (st.rvRole === r) + '">' + (st.rvRole === r ? '✓ ' : '') + esc(r) + '</button>';
+    }).join('');
+  }
+  function renderRvStars() {
+    var html = '';
+    for (var i = 1; i <= 5; i++) {
+      html += '<button type="button" class="star-btn' + (i <= st.rvRating ? ' on' : '') + '" data-act="rv-star" data-v="' + i + '" role="radio" aria-checked="' + (i === st.rvRating) + '" aria-label="' + i + '점">★</button>';
+    }
+    $('#rvStars').innerHTML = html;
+  }
+
+  function logCard(l) {
+    var rc = roleClass(l.role_tag);
+    var vp = (l.variety_price_note || '').trim();
+    var rows = '';
+    if ((l.bought_items || '').trim()) rows += '<div><dt>구입 품목</dt><dd>' + esc(l.bought_items) + '</dd></div>';
+    if ((l.vendor_memo || '').trim()) rows += '<div><dt>판매자</dt><dd>' + esc(l.vendor_memo) + '</dd></div>';
+    if ((l.revisit_note || '').trim()) rows += '<div><dt>재방문</dt><dd>' + esc(l.revisit_note) + '</dd></div>';
+    return '<article class="card lg" data-lid="' + esc(l.id) + '">' +
+      '<div class="rv-top">' +
+      '<span class="chip small role-' + rc + '">' + esc(l.role_tag || '구경·답사') + '</span>' +
+      '<span class="rv-market">' + esc(l.market_name) + '</span>' +
+      (l.visited_on ? '<span class="rv-region">' + esc(l.visited_on) + '</span>' : '') +
+      '</div>' +
+      (l.spent_krw != null ? '<div class="lg-spent">쓴 돈 ' + fmtWon(l.spent_krw) + '</div>' : '') +
+      (vp ? '<div class="vp"><div class="vp-label">구입 품종 · 직거래 가격</div><div class="vp-text">' + esc(vp) + '</div></div>' : '') +
+      (rows ? '<dl class="kv" style="margin-top:12px">' + rows + '</dl>' : '') +
+      '<div class="rv-foot"><span class="when">' + fmtWhen(l.created_at) + '</span>' +
+      '<span class="rv-acts">' +
+      '<button type="button" class="btn ghost sm" data-act="edit-log" data-id="' + esc(l.id) + '">수정</button>' +
+      '<button type="button" class="btn danger-ghost sm" data-act="del-log" data-id="' + esc(l.id) + '">삭제</button>' +
+      '</span></div></article>';
+  }
+
+  function renderLogs() {
+    var logged = !!st.session;
+    $('#logsGate').hidden = logged;
+    $('#logsBody').hidden = !logged;
+    if (!logged) return;
+    var total = st.logs.reduce(function (s, l) { return s + (Number(l.spent_krw) || 0); }, 0);
+    var vpCount = st.logs.filter(function (l) { return (l.variety_price_note || '').trim(); }).length;
+    var markets = {};
+    st.logs.forEach(function (l) { markets[l.market_name] = 1; });
+    var nick = st.profile ? st.profile.nickname : '';
+    $('#logSummary').innerHTML =
+      '<h3 class="sec-title">' + esc(nick) + '님의 시장 기록</h3>' +
+      '<div class="sum-grid">' +
+      '<div class="sum-box"><div class="sum-label">총 방문</div><div class="sum-val num">' + st.logs.length + '<span style="font-size:15px;font-weight:700">회</span></div></div>' +
+      '<div class="sum-box"><div class="sum-label">총 지출</div><div class="sum-val num">' + fmtWon(total) + '</div></div>' +
+      '<div class="sum-box"><div class="sum-label">다녀온 시장</div><div class="sum-val num">' + Object.keys(markets).length + '<span style="font-size:15px;font-weight:700">곳</span></div></div>' +
+      '<div class="sum-box"><div class="sum-label">품종·가격 기록</div><div class="sum-val num">' + vpCount + '<span style="font-size:15px;font-weight:700">건</span></div></div>' +
+      '</div>' +
+      '<p class="note">이 기록은 나만 볼 수 있어요. 다른 누구도(관리자도) 이 서랍을 열 수 없어요.</p>';
+    $('#nickInput').value = nick || '';
+    renderLogRoles();
+    $('#logList').innerHTML = st.logs.length ? st.logs.map(logCard).join('')
+      : '<div class="card empty">아직 기록이 없어요. 첫 방문을 남겨 보세요.</div>';
+  }
+
+  async function loadLogs() {
+    if (!st.session) { st.logs = []; renderLogs(); return; }
+    try {
+      var res = await sb.from('my_market_logs').select('*')
+        .order('visited_on', { ascending: false, nullsFirst: false })
+        .order('created_at', { ascending: false });
+      if (res.error) throw res.error;
+      st.logs = res.data || [];
+    } catch (e) {
+      console.warn(e);
+      toast('내 이력을 불러오지 못했어요: ' + (e.message || e));
+      st.logs = [];
+    }
+    renderLogs();
+  }
+
+  /* ---------- admin ---------- */
+  function renderAdmin() {
+    var isAdmin = !!(st.profile && st.profile.is_admin === true);
+    $('#tabBtnAdmin').hidden = !isAdmin;
+    if (st.tab === 'admin' && !isAdmin) showTab('markets');
+    if (!isAdmin) return;
+    var list = st.reviews.slice(0, 200);
+    $('#adminCount').textContent = '리뷰 ' + st.reviews.length + '개 · 최근 ' + list.length + '개 표시';
+    $('#adminList').innerHTML = list.length ? list.map(function (r) {
+      return '<article class="card ad-item" data-rid="' + esc(r.id) + '">' +
+        '<div class="ad-main"><div class="ad-title">' + esc(r.title) + '</div>' +
+        '<div class="ad-sub">' + esc(r.market_name) + ' · ' + esc(r.author_nickname) + ' · ' + esc(r.role_tag || '') + ' · ' + fmtWhen(r.created_at) + '</div></div>' +
+        '<button type="button" class="btn danger-ghost sm" data-act="admin-del" data-id="' + esc(r.id) + '">삭제</button></article>';
+    }).join('') : '<div class="card empty">등록된 리뷰가 없어요.</div>';
+  }
+
+  /* ---------- auth ---------- */
+  function renderAuth() {
+    var el = $('#authArea');
+    if (st.session) {
+      var nick = st.profile ? st.profile.nickname : '…';
+      el.innerHTML = '<span class="auth-nick" title="' + esc(nick) + '">' + esc(nick) + '</span>' +
+        '<button type="button" class="btn ghost sm" data-act="signout">로그아웃</button>';
+    } else {
+      el.innerHTML = '<button type="button" class="btn primary sm" data-act="open-login">로그인</button>';
+    }
+  }
+
+  function renderTabs() {
+    $('#tabBtnAdmin').hidden = !(st.profile && st.profile.is_admin === true);
+  }
+
+  async function loadProfile() {
+    var uid = st.session.user.id;
+    var res = await sb.from('profiles').select('id,nickname,is_admin').eq('id', uid).maybeSingle();
+    var data = res.data;
+    if (!data) {
+      var ins = await sb.from('profiles').insert({ id: uid, nickname: '여행자-' + uid.slice(0, 6) });
+      if (ins.error) console.warn(ins.error);
+      var res2 = await sb.from('profiles').select('id,nickname,is_admin').eq('id', uid).maybeSingle();
+      data = res2.data;
+    }
+    st.profile = data || { id: uid, nickname: '여행자-' + uid.slice(0, 6), is_admin: false };
+  }
+
+  async function applySession(session) {
+    st.session = session || null;
+    if (st.session) await loadProfile(); else st.profile = null;
+    renderAuth(); renderTabs();
+    if (st.session) await loadLogs(); else { st.logs = []; renderLogs(); }
+    renderReviews(); renderAdmin();
+  }
+
+  function openLogin() {
+    $('#loginModal').hidden = false;
+    setLoginMsg('', 'err'); setLoginMsg('', 'ok');
+    setTimeout(function () { var e = $('#lgEmail'); if (e) e.focus(); }, 60);
+  }
+  function closeLogin() { $('#loginModal').hidden = true; }
+  function setLoginMsg(text, kind) {
+    var el = $(kind === 'ok' ? '#loginMsg' : '#loginErr');
+    el.textContent = text || '';
+    el.hidden = !text;
+  }
+  function setLoginMode(mode) {
+    st.loginMode = mode;
+    document.querySelectorAll('.segbtn').forEach(function (b) {
+      var on = b.dataset.mode === mode;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-selected', on);
+    });
+    $('#loginTitle').textContent = mode === 'signup' ? '회원가입' : '로그인';
+    $('#loginSubmit').textContent = mode === 'signup' ? '이메일로 가입' : '이메일로 로그인';
+    $('#lgPw').setAttribute('autocomplete', mode === 'signup' ? 'new-password' : 'current-password');
+    setLoginMsg('', 'err'); setLoginMsg('', 'ok');
+    if (mode === 'signup') $('#loginMsg').hidden = true;
+  }
+
+  function authErrMsg(err) {
+    var m = (err && (err.message || err.error_description)) || String(err || '');
+    if (/Invalid login credentials/i.test(m)) return '이메일 또는 비밀번호가 맞지 않아요.';
+    if (/Email not confirmed/i.test(m)) return '이메일 인증을 먼저 완료해 주세요. 가입 때 받은 메일의 인증 링크를 눌러 주세요.';
+    if (/already registered|already been registered/i.test(m)) return '이미 가입된 이메일이에요. 로그인해 주세요.';
+    if (/Password should be at least/i.test(m)) return '비밀번호는 6자 이상이어야 해요.';
+    if (/Unable to validate email|invalid email/i.test(m)) return '이메일 주소를 다시 확인해 주세요.';
+    if (/rate limit|too many/i.test(m)) return '잠시 후에 다시 시도해 주세요. (요청이 너무 많아요)';
+    return m || '알 수 없는 오류가 났어요.';
+  }
+
+  async function doAuthSubmit(ev) {
+    ev.preventDefault();
+    var email = ($('#lgEmail').value || '').trim();
+    var pw = $('#lgPw').value || '';
+    setLoginMsg('', 'err'); setLoginMsg('', 'ok');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setLoginMsg('이메일 주소를 확인해 주세요.', 'err'); return; }
+    if (pw.length < 6) { setLoginMsg('비밀번호는 6자 이상으로 입력해 주세요.', 'err'); return; }
+    var btn = $('#loginSubmit'); btn.disabled = true;
+    var oldTxt = btn.textContent;
+    btn.textContent = st.loginMode === 'signup' ? '가입 중…' : '로그인 중…';
+    try {
+      if (st.loginMode === 'signup') {
+        var res = await sb.auth.signUp({
+          email: email, password: pw,
+          options: { emailRedirectTo: location.origin + location.pathname }
+        });
+        if (res.error) throw res.error;
+        if (res.data && res.data.session) {
+          closeLogin();
+          toast('가입 완료! 바로 로그인됐어요.');
+        } else {
+          setLoginMsg('가입 확인 메일을 보냈어요. 메일함에서 인증 링크를 누른 뒤 로그인해 주세요. (스팸함도 확인해 보세요)', 'ok');
+        }
+      } else {
+        var r2 = await sb.auth.signInWithPassword({ email: email, password: pw });
+        if (r2.error) throw r2.error;
+        closeLogin();
+        toast('로그인됐어요.');
+      }
+    } catch (e) {
+      setLoginMsg(authErrMsg(e), 'err');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = oldTxt;
+    }
+  }
+
+  async function signOut() {
+    await sb.auth.signOut();
+    toast('로그아웃했어요.');
+  }
+
+  async function saveNickname() {
+    if (!st.session) return;
+    var v = ($('#nickInput').value || '').trim();
+    if (v.length < 1 || v.length > 24) { toast('닉네임은 1~24자로 입력해 주세요.'); return; }
+    var uid = st.session.user.id;
+    var r = await sb.from('profiles').update({ nickname: v }).eq('id', uid).select('id,nickname,is_admin').single();
+    if (r.error) { toast('닉네임을 바꾸지 못했어요: ' + r.error.message); return; }
+    st.profile = r.data;
+    // 내가 쓴 리뷰의 표시 이름도 함께 맞춘다 (RLS: 본인 글만 수정 가능)
+    await sb.from('market_reviews').update({ author_nickname: v }).eq('user_id', uid);
+    renderAuth(); renderLogs(); renderReviews();
+    toast('닉네임을 바꿨어요.');
+    loadReviews();
+  }
+
+  /* ---------- review form ---------- */
+  function openReviewModal(opts) {
+    opts = opts || {};
+    if (!st.session) {
+      st.afterLogin = function () { openReviewModal(opts); };
+      openLogin();
+      toast('리뷰 작성은 로그인 후에 할 수 있어요.');
+      return;
+    }
+    var editing = opts.review || null;
+    st.editReview = editing;
+    $('#rvFormTitle').textContent = editing ? '시장 리뷰 수정' : '시장 리뷰 쓰기';
+    $('#rvSubmit').textContent = editing ? '수정 완료' : '리뷰 올리기';
+    $('#rvMarket').value = editing ? editing.market_name : (opts.market || '');
+    $('#rvRegion').value = editing ? (REGIONS.indexOf(editing.region) >= 0 ? editing.region : '') : (opts.region && REGIONS.indexOf(opts.region) >= 0 ? opts.region : '');
+    $('#rvVisited').value = editing ? (editing.visited_on || '') : ymd(today0());
+    st.rvRole = editing && ROLES.indexOf(editing.role_tag) >= 0 ? editing.role_tag : '구경·답사';
+    st.rvRating = editing ? (Number(editing.rating) || 5) : 5;
+    $('#rvTitle').value = editing ? editing.title : '';
+    $('#rvBody').value = editing ? editing.body : '';
+    $('#rvVariety').value = editing ? (editing.variety_price_note || '') : '';
+    $('#rvTags').value = editing ? (editing.tags || '') : '';
+    $('#rvErr').hidden = true; $('#rvErr').textContent = '';
+    renderRvRoles(); renderRvStars();
+    if (!editing) autoRegionFromMarket();
+    $('#reviewModal').hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+  function closeReviewModal() { $('#reviewModal').hidden = true; document.body.style.overflow = ''; st.editReview = null; }
+
+  function autoRegionFromMarket() {
+    var name = ($('#rvMarket').value || '').trim();
+    var hit = byName[name];
+    if (hit && REGIONS.indexOf(hit.region) >= 0) $('#rvRegion').value = hit.region;
+  }
+
+  async function submitReview(ev) {
+    ev.preventDefault();
+    if (!st.session) { closeReviewModal(); openLogin(); return; }
+    var errEl = $('#rvErr');
+    function fail(msg) { errEl.textContent = msg; errEl.hidden = false; errEl.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+    var market = ($('#rvMarket').value || '').trim();
+    var region = $('#rvRegion').value || '';
+    var visited = $('#rvVisited').value || null;
+    var title = ($('#rvTitle').value || '').trim();
+    var body = ($('#rvBody').value || '').trim();
+    var variety = ($('#rvVariety').value || '').trim();
+    var tagsRaw = ($('#rvTags').value || '').trim();
+    var tags = tagsRaw.split(/[,#\n]/).map(function (s) { return s.trim().replace(/^#+/, ''); }).filter(Boolean).join(',');
+    if (!market) return fail('시장 · 장터 이름을 적어 주세요.');
+    if (!title) return fail('제목을 적어 주세요.');
+    if (title.length > 120) return fail('제목은 120자까지 쓸 수 있어요.');
+    if (!body) return fail('내용을 적어 주세요.');
+    if (body.length > 5000) return fail('내용은 5000자까지 쓸 수 있어요.');
+    if (variety.length > 500) return fail('희귀 품종 · 현장 직거래가는 500자까지 쓸 수 있어요.');
+    if (tags.length > 300) return fail('태그가 너무 길어요.');
+    var payload = {
+      market_name: market, region: region, visited_on: visited || null,
+      rating: st.rvRating, title: title, body: body,
+      role_tag: st.rvRole, variety_price_note: variety, tags: tags
+    };
+    var btn = $('#rvSubmit'); btn.disabled = true;
+    var old = btn.textContent; btn.textContent = '저장 중…';
+    try {
+      var res;
+      if (st.editReview) {
+        res = await sb.from('market_reviews').update(payload).eq('id', st.editReview.id).select();
+      } else {
+        payload.user_id = st.session.user.id;
+        payload.author_nickname = st.profile ? st.profile.nickname : '시장여행자';
+        res = await sb.from('market_reviews').insert(payload).select();
+      }
+      if (res.error) throw res.error;
+      var wasEdit = !!st.editReview;
+      closeReviewModal();
+      toast(wasEdit ? '리뷰를 고쳤어요.' : '리뷰를 올렸어요.');
+      await loadReviews();
+    } catch (e) {
+      fail('저장하지 못했어요: ' + (e.message || e));
+    } finally {
+      btn.disabled = false; btn.textContent = old;
+    }
+  }
+
+  async function deleteReview(id) {
+    if (!confirm('이 리뷰를 삭제할까요? 되돌릴 수 없어요.')) return;
+    var res = await sb.from('market_reviews').delete().eq('id', id);
+    if (res.error) { toast('삭제하지 못했어요: ' + res.error.message); return; }
+    toast('삭제했어요.');
+    await loadReviews();
+  }
+
+  /* ---------- log form ---------- */
+  function fillLogForm(l) {
+    $('#lgMarket').value = l ? l.market_name : '';
+    $('#lgVisited').value = l ? (l.visited_on || '') : ymd(today0());
+    $('#lgSpent').value = l && l.spent_krw != null ? l.spent_krw : '';
+    st.lgRole = l && ROLES.indexOf(l.role_tag) >= 0 ? l.role_tag : '구경·답사';
+    $('#lgVariety').value = l ? (l.variety_price_note || '') : '';
+    $('#lgBought').value = l ? (l.bought_items || '') : '';
+    $('#lgVendor').value = l ? (l.vendor_memo || '') : '';
+    $('#lgRevisit').value = l ? (l.revisit_note || '') : '';
+    $('#logFormTitle').textContent = l ? '방문 이력 수정' : '방문 이력 추가';
+    $('#lgSubmit').textContent = l ? '수정 완료' : '기록 저장';
+    $('#lgCancel').hidden = !l;
+    $('#lgErr').hidden = true;
+    renderLogRoles();
+  }
+
+  async function submitLog(ev) {
+    ev.preventDefault();
+    if (!st.session) return;
+    var errEl = $('#lgErr');
+    function fail(msg) { errEl.textContent = msg; errEl.hidden = false; }
+    var market = ($('#lgMarket').value || '').trim();
+    var visited = $('#lgVisited').value || null;
+    var spentRaw = $('#lgSpent').value;
+    var spent = spentRaw === '' ? null : Number(spentRaw);
+    if (!market) return fail('시장 이름을 적어 주세요.');
+    if (spent !== null && (!isFinite(spent) || spent < 0)) return fail('쓴 돈은 0 이상의 숫자로 적어 주세요.');
+    var variety = ($('#lgVariety').value || '').trim();
+    if (variety.length > 500) return fail('구입 품종 · 직거래 가격은 500자까지 쓸 수 있어요.');
+    var payload = {
+      market_name: market, visited_on: visited, spent_krw: spent === null ? null : Math.round(spent),
+      role_tag: st.lgRole, variety_price_note: variety,
+      bought_items: ($('#lgBought').value || '').trim(),
+      vendor_memo: ($('#lgVendor').value || '').trim(),
+      revisit_note: ($('#lgRevisit').value || '').trim()
+    };
+    var btn = $('#lgSubmit'); btn.disabled = true; var old = btn.textContent; btn.textContent = '저장 중…';
+    try {
+      var res;
+      if (st.editLog) {
+        res = await sb.from('my_market_logs').update(payload).eq('id', st.editLog.id).select();
+      } else {
+        payload.user_id = st.session.user.id;
+        res = await sb.from('my_market_logs').insert(payload).select();
+      }
+      if (res.error) throw res.error;
+      st.editLog = null;
+      fillLogForm(null);
+      toast('기록을 저장했어요.');
+      await loadLogs();
+    } catch (e) {
+      fail('저장하지 못했어요: ' + (e.message || e));
+    } finally {
+      btn.disabled = false; btn.textContent = old;
+    }
+  }
+
+  async function deleteLog(id) {
+    if (!confirm('이 기록을 삭제할까요? 되돌릴 수 없어요.')) return;
+    var res = await sb.from('my_market_logs').delete().eq('id', id);
+    if (res.error) { toast('삭제하지 못했어요: ' + res.error.message); return; }
+    toast('삭제했어요.');
+    if (st.editLog && st.editLog.id === id) { st.editLog = null; fillLogForm(null); }
+    await loadLogs();
+  }
+
+  /* ---------- tabs ---------- */
+  function showTab(tab) {
+    if (tab === 'admin' && !(st.profile && st.profile.is_admin === true)) tab = 'markets';
+    st.tab = tab;
+    document.querySelectorAll('.tab').forEach(function (s) { s.hidden = (s.id !== 'tab-' + tab); });
+    document.querySelectorAll('#tabbar .tabbtn').forEach(function (b) { b.setAttribute('aria-selected', b.dataset.tab === tab); });
+    window.scrollTo(0, 0);
+    if (tab === 'markets') { renderCalendar(); renderMarketList(); }
+    if (tab === 'farmers') renderFarmers();
+    if (tab === 'reviews') { renderReviews(); if (!st.reviewsLoaded) loadReviews(); }
+    if (tab === 'logs') renderLogs();
+    if (tab === 'admin') renderAdmin();
+  }
+
+  /* ---------- events ---------- */
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest('[data-act]');
+    if (!el) return;
+    var act = el.dataset.act;
+
+    if (act === 'tab') { showTab(el.dataset.tab); return; }
+    if (act === 'cal-prev') { st.calMonth = new Date(st.calMonth.getFullYear(), st.calMonth.getMonth() - 1, 1); renderCalendar(); return; }
+    if (act === 'cal-next') { st.calMonth = new Date(st.calMonth.getFullYear(), st.calMonth.getMonth() + 1, 1); renderCalendar(); return; }
+    if (act === 'cal-day') {
+      var iso = el.dataset.date;
+      st.calDay = (st.calDay === iso) ? null : iso;
+      st.mkLimit = 60;
+      renderCalendar(); renderMarketList();
+      if (st.calDay) $('#mkCount').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+    if (act === 'cal-clear') { st.calDay = null; st.mkLimit = 60; renderCalendar(); renderMarketList(); return; }
+    if (act === 'toggle') {
+      var body = document.getElementById(el.getAttribute('aria-controls'));
+      var open = el.getAttribute('aria-expanded') === 'true';
+      el.setAttribute('aria-expanded', String(!open));
+      if (body) body.hidden = open;
+      return;
+    }
+    if (act === 'more-mk') { st.mkLimit += 60; renderMarketList(); return; }
+    if (act === 'chip-mregion') { st.mRegion = el.dataset.v; st.mkLimit = 60; renderRegionChips('#mRegions', ['전체'].concat(REGIONS), st.mRegion, 'chip-mregion'); renderMarketList(); return; }
+    if (act === 'chip-fmregion') { st.fmRegion = el.dataset.v; renderRegionChips('#fmRegions', ['전체', '수도권', '충청·강원', '제주'], st.fmRegion, 'chip-fmregion'); renderFarmers(); return; }
+    if (act === 'chip-rregion') { st.rRegion = el.dataset.v; renderRegionChips('#rRegions', ['전체'].concat(REGIONS, ['기타']), st.rRegion, 'chip-rregion'); renderReviews(); return; }
+    if (act === 'chip-rrole') { st.rRole = el.dataset.v; renderRegionChips('#rRoles', ['전체'].concat(ROLES), st.rRole, 'chip-rrole'); renderReviews(); return; }
+    if (act === 'write-review') { openReviewModal({ market: el.dataset.market || '', region: el.dataset.region || '' }); return; }
+    if (act === 'new-review') { openReviewModal({}); return; }
+    if (act === 'close-review') { closeReviewModal(); return; }
+    if (act === 'rv-role') { st.rvRole = el.dataset.v; renderRvRoles(); return; }
+    if (act === 'rv-star') { st.rvRating = Number(el.dataset.v); renderRvStars(); return; }
+    if (act === 'lg-role') { st.lgRole = el.dataset.v; renderLogRoles(); return; }
+    if (act === 'edit-review') {
+      var r = st.reviews.find(function (x) { return x.id === el.dataset.id; });
+      if (r) openReviewModal({ review: r });
+      return;
+    }
+    if (act === 'del-review') { deleteReview(el.dataset.id); return; }
+    if (act === 'admin-del') { deleteReview(el.dataset.id); return; }
+    if (act === 'open-login') { openLogin(); return; }
+    if (act === 'close-login') { closeLogin(); st.afterLogin = null; return; }
+    if (act === 'login-mode') { setLoginMode(el.dataset.mode); return; }
+    if (act === 'google-login') {
+      var g = $('#googleNote');
+      g.textContent = 'Google 로그인은 아직 연결 전이에요. Google Cloud OAuth 클라이언트 ID를 설정하면 켜져요. 지금은 이메일로 로그인하거나 회원가입해 주세요.';
+      g.hidden = false;
+      return;
+    }
+    if (act === 'signout') { signOut(); return; }
+    if (act === 'save-nick') { saveNickname(); return; }
+    if (act === 'edit-log') {
+      var l = st.logs.find(function (x) { return x.id === el.dataset.id; });
+      if (l) { st.editLog = l; fillLogForm(l); $('#logFormTitle').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      return;
+    }
+    if (act === 'del-log') { deleteLog(el.dataset.id); return; }
+    if (act === 'cancel-log') { st.editLog = null; fillLogForm(null); return; }
+  });
+
+  // overlay 바깥 클릭 / ESC 닫기
+  $('#loginModal').addEventListener('click', function (e) { if (e.target === this) closeLogin(); });
+  $('#reviewModal').addEventListener('click', function (e) { if (e.target === this) closeReviewModal(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      if (!$('#reviewModal').hidden) closeReviewModal();
+      else if (!$('#loginModal').hidden) closeLogin();
+    }
+  });
+
+  $('#mSearch').addEventListener('input', function () { st.mSearch = this.value; st.mkLimit = 60; renderMarketList(); });
+  $('#rSearch').addEventListener('input', function () { st.rSearch = this.value; renderReviews(); });
+  $('#rvMarket').addEventListener('input', autoRegionFromMarket);
+  $('#loginForm').addEventListener('submit', doAuthSubmit);
+  $('#reviewForm').addEventListener('submit', submitReview);
+  $('#logForm').addEventListener('submit', submitLog);
+
+  /* ---------- init ---------- */
+  function initStatic() {
+    // datalist
+    var names = MK.map(function (m) { return m.name; }).concat(FM.map(function (f) { return f.name; }));
+    $('#marketOptions').innerHTML = names.map(function (n) { return '<option value="' + esc(n) + '"></option>'; }).join('');
+    renderRegionChips('#mRegions', ['전체'].concat(REGIONS), st.mRegion, 'chip-mregion');
+    renderRegionChips('#fmRegions', ['전체', '수도권', '충청·강원', '제주'], st.fmRegion, 'chip-fmregion');
+    renderRegionChips('#rRegions', ['전체'].concat(REGIONS, ['기타']), st.rRegion, 'chip-rregion');
+    renderRegionChips('#rRoles', ['전체'].concat(ROLES), st.rRole, 'chip-rrole');
+    fillLogForm(null);
+    renderRep();
+    renderCalendar();
+    renderMarketList();
+    renderAuth();
+    renderReviews();
+    renderLogs();
+  }
+
+  async function init() {
+    initStatic();
+    showTab('markets');
+    try {
+      var s = await sb.auth.getSession();
+      await applySession(s && s.data ? s.data.session : null);
+    } catch (e) { console.warn(e); }
+
+    sb.auth.onAuthStateChange(function (event, session) {
+      if (event === 'INITIAL_SESSION') return;
+      setTimeout(async function () {
+        var prevUid = st.session ? st.session.user.id : null;
+        var nextUid = session ? session.user.id : null;
+        if (prevUid === nextUid && event !== 'SIGNED_OUT' && event !== 'USER_UPDATED') return;
+        await applySession(session);
+        if (event === 'SIGNED_IN' && nextUid && nextUid !== prevUid) {
+          if (st.afterLogin) { var fn = st.afterLogin; st.afterLogin = null; fn(); }
+        }
+      }, 0);
+    });
+
+    loadReviews();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+</body>
+</html>
