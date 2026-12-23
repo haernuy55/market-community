@@ -539,7 +539,7 @@ label.fl{display:block;font-size:15px;font-weight:700;margin:16px 0 6px}
     return '<dl class="kv">' +
       '<div><dt>주소</dt><dd>' + esc(m.addr) + (m.jibun && m.jibun !== m.addr ? '<br><span class="jibun">지번 ' + esc(m.jibun) + '</span>' : '') + '</dd></div>' +
       '<div><dt>유형</dt><dd>' + esc(m.type) + ' · ' + esc(m.cycle) + '</dd></div>' +
-      '<div><dt>점포</dt><dd>' + m.stores + '곳' + (m.opened ? ' · ' + esc(m.opened) + '년 개설' : '') + '</dd></div>' +
+      '<div><dt>점포</dt><dd>' + (m.stores > 0 ? m.stores + '곳' : '정보 없음') + (m.opened ? ' · ' + esc(m.opened) + '년 개설' : '') + '</dd></div>' +
       '<div><dt>취급품목</dt><dd>' + (m.items.length ? m.items.map(esc).join(' · ') : '-') + '</dd></div>' +
       '<div><dt>주차·화장실</dt><dd>주차장 ' + esc(m.parking || '-') + ' · 화장실 ' + esc(m.restroom || '-') + '</dd></div>' +
       (m.home ? '<div><dt>홈</dt><dd><a class="ext-link" href="' + esc(safeUrl(m.home)) + '" target="_blank" rel="noopener">' + esc(String(m.home).replace(/^https?:\/\//, '')) + '</a></dd></div>' : '') +
@@ -558,7 +558,7 @@ label.fl{display:block;font-size:15px;font-weight:700;margin:16px 0 6px}
       '<button type="button" class="mk-head" data-act="toggle" aria-expanded="false" aria-controls="' + domId + '">' +
       '<span class="mk-main">' +
       '<span class="mk-name">' + esc(m.name) + (m.rep ? '<span class="tag-rep">대표</span>' : '') + '</span>' +
-      '<span class="mk-sub">' + esc(m.city) + ' · ' + esc(m.cycle) + ' · 점포 ' + m.stores + '곳</span>' +
+      '<span class="mk-sub">' + esc(m.city) + ' · ' + esc(m.cycle) + ' · ' + (m.stores > 0 ? '점포 ' + m.stores + '곳' : '점포 정보 없음') + '</span>' +
       (nt ? '<span class="mk-next">' + nt + '</span>' : '') +
       '</span>' +
       '<span class="badge" aria-label="장날 ' + esc(m.badge) + '일">' + esc(m.badge) + '</span>' +
