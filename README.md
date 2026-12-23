@@ -8,7 +8,7 @@
 - **프론트엔드**: 외부 빌드 도구 없이 `index.html` 단일 파일 + `@supabase/supabase-js@2` CDN
 
 > 공개 저장소에는 프로젝트 URL과 **publishable(anon) 키만** 들어갑니다.
-> `service_role` / `secret` 키, DB 비밀번호, 개인 이메일·전화번호, 회사·사업자 정보는 저장소·화면 어디에도 넣지 않습니다.
+> 서버 전용 키(RLS를 우회하는 키), DB 비밀번호, 개인 이메일·전화번호, 회사·사업자 정보는 저장소·화면 어디에도 넣지 않습니다.
 
 ---
 
@@ -110,7 +110,7 @@ where id = (select id from auth.users where email = '관리자_이메일@example
    - 승인된 자바스크립트 출처: `https://haernuy55.github.io`
    - 승인된 리디렉션 URI: `https://hiwbmkxkikzvonoazziv.supabase.co/auth/v1/callback`
 3. 발급된 **클라이언트 ID / 클라이언트 보안 비밀** 을 복사.
-4. Supabase 대시보드 → **Authentication → Sign In / Providers → Google** → Enable, Client ID·Secret 붙여넣기 → Save.
+4. Supabase 대시보드 → **Authentication → Sign In / Providers → Google** → Enable, 클라이언트 ID와 보안 비밀을 붙여넣기 → Save.
 5. 프론트엔드 수정 (1곳): `src/index.template.html` 의 `data-act="google-login"` 처리부를
 
    ```js
