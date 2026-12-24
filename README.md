@@ -26,8 +26,8 @@
 
 ### 로그인
 
-- **이메일 + 비밀번호** 로그인/회원가입이 바로 동작합니다. (Supabase Auth, 가입 확인 메일 링크로 인증)
-- **Google 로그인** 버튼은 아직 연결 전임을 명확히 안내합니다. 버튼을 누르면 오류 대신 안내 문구가 표시됩니다. 연결 방법은 아래 「추후 Google 로그인 연결」 참고.
+- **Google로 로그인** (2026-12-24 연결) — 로그인 모달 맨 위의 기본 버튼입니다. 따로 가입하지 않아도 Google 계정으로 바로 시작됩니다. (Supabase Auth Google Provider, OAuth 2.0 웹 클라이언트)
+- **이메일 + 비밀번호** 로그인/회원가입은 모달 아래 「이메일로 로그인 · 회원가입」 접기 영역에 보조로 남아 있습니다. (Supabase Auth, 가입 확인 메일 링크로 인증)
 - 이메일 주소는 `auth.users` 에만 있고 **`public.profiles` 에는 이메일 컬럼이 없습니다.** 가입 시 닉네임은 `여행자-xxxxxx`(uuid 앞 6자)로 자동 생성되어 이메일 앞부분이 노출되지 않습니다.
 
 ---
@@ -45,7 +45,7 @@
 
 ## Supabase RLS 요약
 
-SQL 원문: [`supabase/schema.sql`](supabase/schema.sql), [`supabase/002_role_tag_variety_price_note.sql`](supabase/002_role_tag_variety_price_note.sql)
+SQL 원문: [`supabase/schema.sql`](supabase/schema.sql), [`supabase/002_role_tag_variety_price_note.sql`](supabase/002_role_tag_variety_price_note.sql), [`supabase/003_owner_admin.sql`](supabase/003_owner_admin.sql)
 
 ### `public.profiles`
 | 정책 | 대상 | 조건 |
@@ -53,7 +53,8 @@ SQL 원문: [`supabase/schema.sql`](supabase/schema.sql), [`supabase/002_role_ta
 | SELECT | public | `true` (id·nickname·is_admin·created_at 만 있는 표, 이메일 없음) |
 | INSERT | public | `auth.uid() = id AND is_admin = false` |
 | UPDATE | public | USING `auth.uid() = id` · WITH CHECK `auth.uid() = id AND is_admin = (select p.is_admin from public.profiles p where p.id = auth.uid())` → **일반 사용자가 스스로 `is_admin` 을 true 로 못 바꿈** |
-| INSERT 트리거 | `auth.users` | `handle_new_user()` SECURITY DEFINER — `'여행자-' \|\| substr(new.id::text,1,6)` 로 프로필 자동 생성 |
+| INSERT 트리거 | `auth.users` | `handle_new_user()` SECURITY DEFINER — `'여행자-' \|\| substr(new.id::text,1,6)` 로 프로필 자동 생성. 이메일 인증이 끝난 운영자 이메일이면 `is_admin = true` 로 생성 |
+| UPDATE 트리거 | `auth.users` | `grant_owner_admin()` SECURITY DEFINER — `email`·`email_confirmed_at` 이 바뀔 때, 인증된 운영자 이메일이면 `profiles.is_admin = true` (함수 EXECUTE 는 anon·authenticated 에서 revoke) |
 | 권한 | — | `anon` 은 SELECT 만. INSERT/UPDATE/DELETE/TRUNCATE 등은 `anon` revoke |
 
 ### `public.market_reviews` (누구나 읽는 공개 리뷰)
@@ -91,15 +92,12 @@ SQL 원문: [`supabase/schema.sql`](supabase/schema.sql), [`supabase/002_role_ta
 ## 운영 메모
 
 ### 관리자 계정 지정 (`is_admin = true`)
-가입한 뒤, Supabase 대시보드 → **SQL Editor** 에서 한 번 실행합니다. (또는 Table Editor → `profiles` 에서 해당 행의 `is_admin` 을 체크)
 
-```sql
-update public.profiles
-set is_admin = true
-where id = (select id from auth.users where email = '관리자_이메일@example.com');
-```
+운영자 이메일은 [`supabase/003_owner_admin.sql`](supabase/003_owner_admin.sql) 의 트리거로 자동 지정됩니다. (이메일 주소 자체는 저장소에 넣지 않는다)
 
-지정 뒤 웹앱을 새로고침하면 하단 탭바에 **⚙️ 관리** 탭이 나타납니다. 일반 사용자는 RLS WITH CHECK 때문에 스스로 `is_admin` 을 바꿀 수 없고, 관리자만 리뷰를 삭제할 수 있습니다.
+- 운영자 이메일로 **Google 로그인**을 하면 `auth.users.email_confirmed_at` 이 채워진 계정이 생기고, `on_auth_user_created` · `on_auth_user_owner_admin` 트리거가 `profiles.is_admin = true` 로 프로필을 만듭니다.
+- 이미 계정이 있는 운영자는 SQL Editor 에서 한 번 `update public.profiles set is_admin = true where id = (select id from auth.users where email = '운영자_이메일');` 를 실행합니다.
+- 지정 뒤 웹앱을 새로고침하면 하단 탭바에 **⚙️ 관리** 탭이 나타납니다. 일반 사용자는 RLS WITH CHECK 때문에 스스로 `is_admin` 을 바꿀 수 없고(RLS 정책이 막아 줌, 검증 완료), 관리자만 리뷰를 삭제할 수 있습니다.
 
 ### 이메일 가입 확인 메일 — 꼭 알아 둘 점 (무료 기본 메일 한도)
 
@@ -114,24 +112,15 @@ where id = (select id from auth.users where email = '관리자_이메일@example
 2. **Confirm email 끄기** — Supabase 대시보드 → **Authentication → Sign In / Providers → Email** 에서 Confirm email OFF. 메일 없이 바로 가입·로그인됩니다. 다만 남의 이메일로도 가입할 수 있어 가입 이메일 소유 확인은 안 됩니다. (공개 닉네임만 쓰는 가벼운 커뮤니티라면 선택지가 됩니다)
 3. Google 로그인을 연결하면 Google 계정 확인을 Google이 해 주므로 이 문제와 무관하게 바로 가입됩니다.
 
-### 추후 Google 로그인 연결
+### Google 로그인 설정 (2026-12-24 연결 완료)
 
-지금은 「Google 로그인 · 준비 중」 버튼이 안내 문구만 보여 줍니다. 켜려면:
-
-1. **Google Cloud Console** → 새 프로젝트(또는 기존) → 「OAuth 동의 화면」 설정(앱 이름·지원 이메일).
-2. 「사용자 인증 정보」 → **OAuth 클라이언트 ID 만들기** → 애플리케이션 유형 **웹 애플리케이션**.
-   - 승인된 자바스크립트 출처: `https://haernuy55.github.io`
-   - 승인된 리디렉션 URI: `https://hiwbmkxkikzvonoazziv.supabase.co/auth/v1/callback`
-3. 발급된 **클라이언트 ID / 클라이언트 보안 비밀** 을 복사.
-4. Supabase 대시보드 → **Authentication → Sign In / Providers → Google** → Enable, 클라이언트 ID와 보안 비밀을 붙여넣기 → Save.
-5. 프론트엔드 수정 (1곳): `src/index.template.html` 의 `data-act="google-login"` 처리부를
-
-   ```js
-   sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname } });
-   ```
-
-   로 바꾸고 버튼 문구를 「Google 로그인」으로 바꾼 뒤 `python3 build.py` → 커밋·푸시.
-6. Supabase **Authentication → URL Configuration**: Site URL `https://haernuy55.github.io/market-community/`, Redirect URLs `https://haernuy55.github.io/market-community/*` (이미 설정됨).
+- **Google Cloud**: 프로젝트 `market-community` · Google Auth Platform OAuth 동의 화면(External, 앱 이름 `시장 리뷰 커뮤니티`, 지원·연락처 이메일은 운영자 계정) · OAuth 2.0 웹 클라이언트
+  - 승인된 자바스크립트 출처: `https://haernuy55.github.io` · 승인된 도메인: `haernuy55.github.io`
+  - 승인된 리디렉션 URI: `https://hiwbmkxkikzvonoazziv.supabase.co/auth/v1/callback`
+  - 앱 홈페이지: `https://haernuy55.github.io/market-community/`
+- **Supabase**: Authentication → Sign In / Providers → Google Enabled (클라이언트 ID·보안 비밀은 대시보드에만 저장, 저장소에 없음)
+- **URL Configuration**: Site URL `https://haernuy55.github.io/market-community/` · Redirect URLs `https://haernuy55.github.io/market-community/` · `https://haernuy55.github.io/market-community/**` · `https://haernuy55.github.io/market-community/*`
+- **동의 화면 게시 상태**: 개인정보처리방침 링크가 없어 「테스트 중」으로 두고 운영자 계정만 테스트 사용자로 등록한 상태. 개인정보처리방침 페이지를 사이트에 올린 뒤 Google Auth Platform → Branding 에 링크를 넣고 Audience → 「앱 게시」를 누르면 일반 방문자에게도 열립니다. (openid·email·profile 비민감 스코프만 사용하므로 Google 심사는 필요 없음)
 
 ### 로컬 수정 후 배포
 
@@ -153,4 +142,5 @@ data/farmers.json                       파머스마켓 8곳
 build.py                                데이터 + 템플릿 -> index.html 빌드 스크립트
 supabase/schema.sql                     최초 스키마 + RLS + 트리거
 supabase/002_role_tag_variety_price_note.sql   role_tag · variety_price_note 컬럼 추가
+supabase/003_owner_admin.sql            운영자 이메일 자동 관리자 부여 트리거 (이메일은 <OWNER_EMAIL> 자리 표시자)
 ```

@@ -180,6 +180,18 @@ label.fl{display:block;font-size:15px;font-weight:700;margin:16px 0 6px}
 .segbtn.on{background:var(--accent-bg);border-color:var(--accent);color:var(--accent);font-weight:800}
 .divider{display:flex;align-items:center;gap:10px;margin:16px 0 10px;color:var(--muted);font-size:13.5px}
 .divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--line)}
+/* ---- 로그인 모달 (Google 우선) ---- */
+.login-lead{font-size:15px;color:var(--muted);margin:2px 0 14px;line-height:1.55}
+.gbtn{font-size:16.5px;gap:9px;letter-spacing:-.01em}
+.gmark{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:#fff;color:var(--accent);font-size:15px;font-weight:800;line-height:1;flex:none}
+.login-rec{margin-top:10px}
+.email-fold{margin-top:2px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:0 12px}
+.email-fold>summary{list-style:none;cursor:pointer;min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:15px;font-weight:700;color:var(--muted);-webkit-tap-highlight-color:transparent}
+.email-fold>summary::-webkit-details-marker{display:none}
+.email-fold>summary::after{content:"▾";font-size:13px;color:var(--muted);transition:transform .15s}
+.email-fold[open]>summary::after{transform:rotate(180deg)}
+.email-fold[open]{padding-bottom:14px}
+.email-fold .seg{margin:0 0 4px}
 
 /* ---- toast ---- */
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:86px;z-index:60;background:#1F1D1A;color:#fff;padding:12px 18px;border-radius:14px;font-size:15px;font-weight:600;max-width:calc(100vw - 32px);text-align:center;line-height:1.4}
@@ -351,22 +363,27 @@ label.fl{display:block;font-size:15px;font-weight:700;margin:16px 0 6px}
       <h2 id="loginTitle">로그인</h2>
       <button type="button" class="icon-btn" data-act="close-login" aria-label="닫기">✕</button>
     </div>
-    <div class="seg">
-      <button type="button" class="segbtn on" data-act="login-mode" data-mode="signin" aria-selected="true">로그인</button>
-      <button type="button" class="segbtn" data-act="login-mode" data-mode="signup" aria-selected="false">회원가입</button>
-    </div>
-    <form id="loginForm" novalidate>
-      <label class="fl" for="lgEmail">이메일</label>
-      <input id="lgEmail" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com">
-      <label class="fl" for="lgPw">비밀번호</label>
-      <input id="lgPw" type="password" autocomplete="current-password" placeholder="6자 이상">
-      <p class="err" id="loginErr" hidden></p>
-      <p class="ok" id="loginMsg" hidden></p>
-      <button type="submit" class="btn primary wide" id="loginSubmit" style="margin-top:16px">이메일로 로그인</button>
-    </form>
-    <div class="divider"><span>또는</span></div>
-    <button type="button" class="btn ghost wide" data-act="google-login">Google 로그인 · 준비 중</button>
+    <p class="login-lead">시장 리뷰 쓰기와 내 이력은 로그인 후에 쓸 수 있어요.</p>
+    <button type="button" class="btn primary wide gbtn" id="googleLogin" data-act="google-login"><span class="gmark" aria-hidden="true">G</span>Google로 로그인</button>
+    <p class="note login-rec">처음 오셨다면 <b>Google로 로그인</b>을 추천해요. 따로 가입하지 않아도 Google 계정으로 바로 시작돼요.</p>
     <p class="note" id="googleNote" hidden></p>
+    <div class="divider"><span>또는 이메일로</span></div>
+    <details class="email-fold" id="emailFold">
+      <summary>이메일로 로그인 · 회원가입</summary>
+      <div class="seg">
+        <button type="button" class="segbtn on" data-act="login-mode" data-mode="signin" aria-selected="true">로그인</button>
+        <button type="button" class="segbtn" data-act="login-mode" data-mode="signup" aria-selected="false">회원가입</button>
+      </div>
+      <form id="loginForm" novalidate>
+        <label class="fl" for="lgEmail">이메일</label>
+        <input id="lgEmail" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com">
+        <label class="fl" for="lgPw">비밀번호</label>
+        <input id="lgPw" type="password" autocomplete="current-password" placeholder="6자 이상">
+        <p class="err" id="loginErr" hidden></p>
+        <p class="ok" id="loginMsg" hidden></p>
+        <button type="submit" class="btn primary wide" id="loginSubmit" style="margin-top:16px">이메일로 로그인</button>
+      </form>
+    </details>
     <p class="note">시장 리뷰는 누구나 읽을 수 있어요. 글쓰기와 내 이력만 로그인이 필요해요.</p>
   </div>
 </div>
@@ -897,7 +914,7 @@ label.fl{display:block;font-size:15px;font-weight:700;margin:16px 0 6px}
   function openLogin() {
     $('#loginModal').hidden = false;
     setLoginMsg('', 'err'); setLoginMsg('', 'ok');
-    setTimeout(function () { var e = $('#lgEmail'); if (e) e.focus(); }, 60);
+    setTimeout(function () { var g = $('#googleLogin'); if (g) g.focus(); }, 60);
   }
   function closeLogin() { $('#loginModal').hidden = true; }
   function setLoginMsg(text, kind) {
@@ -965,6 +982,30 @@ label.fl{display:block;font-size:15px;font-weight:700;margin:16px 0 6px}
     } finally {
       btn.disabled = false;
       btn.textContent = oldTxt;
+    }
+  }
+
+  async function doGoogleLogin() {
+    setLoginMsg('', 'err'); setLoginMsg('', 'ok');
+    var note = $('#googleNote');
+    if (note) note.hidden = true;
+    var btn = $('#googleLogin');
+    if (btn) btn.disabled = true;
+    try {
+      var redirectTo = window.location.origin + window.location.pathname;
+      var res = await sb.auth.signInWithOAuth({
+        provider: 'google',
+        options: { redirectTo: redirectTo }
+      });
+      if (res && res.error) throw res.error;
+      // 성공 시 브라우저가 Google 계정 선택 화면으로 이동한다
+    } catch (e) {
+      if (btn) btn.disabled = false;
+      if (note) {
+        note.textContent = 'Google 로그인을 시작하지 못했어요. 잠시 후 다시 시도해 주세요.';
+        note.hidden = false;
+      }
+      console.warn(e);
     }
   }
 
@@ -1214,12 +1255,7 @@ label.fl{display:block;font-size:15px;font-weight:700;margin:16px 0 6px}
     if (act === 'open-login') { openLogin(); return; }
     if (act === 'close-login') { closeLogin(); st.afterLogin = null; return; }
     if (act === 'login-mode') { setLoginMode(el.dataset.mode); return; }
-    if (act === 'google-login') {
-      var g = $('#googleNote');
-      g.textContent = 'Google 로그인은 아직 연결 전이에요. Google Cloud OAuth 클라이언트 ID를 설정하면 켜져요. 지금은 이메일로 로그인하거나 회원가입해 주세요.';
-      g.hidden = false;
-      return;
-    }
+    if (act === 'google-login') { doGoogleLogin(); return; }
     if (act === 'signout') { signOut(); return; }
     if (act === 'save-nick') { saveNickname(); return; }
     if (act === 'edit-log') {
@@ -1269,6 +1305,17 @@ label.fl{display:block;font-size:15px;font-weight:700;margin:16px 0 6px}
   async function init() {
     initStatic();
     showTab('markets');
+    // OAuth 리디렉션으로 돌아온 뒤 오류 파라미터가 있으면 안내한다
+    try {
+      var hp = new URLSearchParams((location.hash || '').replace(/^#/, ''));
+      var sp = new URLSearchParams(location.search || '');
+      var od = hp.get('error_description') || sp.get('error_description');
+      var oe = hp.get('error') || sp.get('error');
+      if (od || oe) {
+        console.warn('auth redirect error:', oe, od);
+        toast('로그인을 마치지 못했어요. 다시 시도해 주세요.');
+      }
+    } catch (e0) {}
     try {
       var s = await sb.auth.getSession();
       await applySession(s && s.data ? s.data.session : null);
